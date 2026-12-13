@@ -1,0 +1,14 @@
+# Dependencies - NEVER commit these (npm install recreates them)
+node_modules/
+
+# Secrets - each person keeps their own .env on their own machine
+.env
+
+# Playwright output
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# Saved login sessions (they contain cookies = they are like passwords)
+playwright/.auth/
