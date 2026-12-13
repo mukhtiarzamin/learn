@@ -1,0 +1,214 @@
+{
+  "info": {
+    "_postman_id": "62a8b604-03f8-4efb-8a92-2d2850b7e5d1",
+    "name": "SubExpert Public Website Checks",
+    "description": "Read-only HTTP checks for public SubExpert pages. Authentication and assignment submission are intentionally excluded.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://demo.subexpert.com",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response status is 200', function () {",
+          "  pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test('Response is HTML', function () {",
+          "  const contentType = pm.response.headers.get('Content-Type') || '';",
+          "  pm.expect(contentType).to.match(/text\\/html/i);",
+          "});",
+          "",
+          "pm.test('Response body is not empty', function () {",
+          "  pm.expect(pm.response.text().trim()).not.to.equal('');",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TC-POST-001 - Home page",
+      "description": "Verify the public home page responds with HTML and includes the Subject Expert brand.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Home page includes Subject Expert', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('subject expert');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-002 - Help page",
+      "description": "Verify the public Help page responds successfully.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Help page includes the Help Manual heading', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('help manual');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Help/ViewHelp"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-003 - Get Started help article",
+      "description": "Verify the public Get Started help article responds with its expected heading.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Help article includes Get Started', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('get started');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Help/HelpDetails/Help/Get-Started"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-004 - About Us page",
+      "description": "Verify the public About Us page responds successfully.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('About Us page includes its page label', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('who we are');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/About/DetailOf/AboutUs"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-005 - Privacy Policy page",
+      "description": "Verify the public Privacy Policy page responds successfully.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Privacy Policy page includes its page label', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('privacy policy');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/About/DetailOf/PrivacyPolicy"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-006 - Terms of Use page",
+      "description": "Verify the public Terms of Use page responds successfully.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Terms of Use page includes its page label', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('terms of use');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/About/DetailOf/TermsOfUse"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-POST-007 - Contact page",
+      "description": "Verify the public contact page responds successfully without submitting a message.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Contact page includes its public contact label', function () {",
+              "  pm.expect(pm.response.text().toLowerCase()).to.include('contact');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Home/Contact"
+        }
+      },
+      "response": []
+    }
+  ]
+}
