@@ -11,9 +11,6 @@ import java.time.Duration;
 
 public class Authentication extends TestBase {
 
-    private final By dashboardElement =
-            By.cssSelector("a[href*='/Home/Index']");
-
     @BeforeMethod(alwaysRun = true)
     public void authenticate() {
 
@@ -35,9 +32,9 @@ public class Authentication extends TestBase {
         }
 
         // Step 4: Read credentials from environment variables
-        // String username = System.getenv("SUBEXPERT_USERNAME");
+        String username = System.getenv("SUBEXPERT_USERNAME");
 
-        // String password = System.getenv("SUBEXPERT_PASSWORD");
+        String password = System.getenv("SUBEXPERT_PASSWORD");
 
         // Step 5: Verify credentials are available
         Assert.assertNotNull(
@@ -48,6 +45,16 @@ public class Authentication extends TestBase {
         Assert.assertNotNull(
                 password,
                 "SUBEXPERT_PASSWORD environment variable is missing"
+        );
+
+        Assert.assertFalse(
+                username.isBlank(),
+                "SUBEXPERT_USERNAME environment variable is blank"
+        );
+
+        Assert.assertFalse(
+                password.isBlank(),
+                "SUBEXPERT_PASSWORD environment variable is blank"
         );
 
         // Step 6: Create LoginPage object
