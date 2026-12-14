@@ -1,0 +1,15 @@
+{
+  "name": "playwright-ui",
+  "version": "1.0.0",
+  "description": "Playwright UI and edge-case validation tests for SubExpert SQE Assignments",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "node": "^26.14.0"
+  }
+}
