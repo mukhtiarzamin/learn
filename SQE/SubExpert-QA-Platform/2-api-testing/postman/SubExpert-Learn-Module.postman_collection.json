@@ -36,8 +36,8 @@
   ],
   "item": [
     {
-      "name": "TC-LEARN-001 - Open course catalog",
-      "description": "Verify the Learn entry page displays the course catalog and the SQE Labs course link.",
+      "name": "Course catalog",
+      "description": "Verify the Learn catalog responds successfully, displays its heading, and lists the SQE Labs course.",
       "event": [
         {
           "listen": "test",
@@ -46,19 +46,18 @@
             "exec": [
               "const body = pm.response.text();",
               "",
-              "pm.test('Learn navigation is present', function () {",
-              "  pm.expect(body.toLowerCase()).to.include('learn');",
+              "pm.test('TC-LEARN-001 - Course catalog responds successfully', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get('Content-Type') || '').to.match(/text\\/html/i);",
               "});",
               "",
-              "pm.test('Course catalog heading is present', function () {",
+              "pm.test('TC-LEARN-002 - Learn catalog heading and navigation are present', function () {",
+              "  pm.expect(body.toLowerCase()).to.include('learn');",
               "  pm.expect(body).to.include('All Courses');",
               "});",
               "",
-              "pm.test('SQE Labs is listed in the catalog', function () {",
+              "pm.test('TC-LEARN-003 - SQE Labs is listed and links to its course page', function () {",
               "  pm.expect(body).to.include('SQE Labs');",
-              "});",
-              "",
-              "pm.test('SQE Labs links to its course page', function () {",
               "  pm.expect(body).to.include('/Subjects/ViewSubject/SQE-Labs');",
               "});"
             ]
@@ -73,8 +72,8 @@
       "response": []
     },
     {
-      "name": "TC-LEARN-002 - View SQE Labs course",
-      "description": "Verify the SQE Labs Learn page and its objectives, manuals, teacher, and student-status sections.",
+      "name": "SQE Labs course page",
+      "description": "Verify SQE Labs course information, including objectives, manuals, teacher, and student status.",
       "event": [
         {
           "listen": "test",
@@ -84,24 +83,15 @@
               "const body = pm.response.text();",
               "const title = body.match(/<title>\\s*([^<]+?)\\s*<\\/title>/i);",
               "",
-              "pm.test('Course page title is SQE Labs', function () {",
+              "pm.test('TC-LEARN-004 - SQE Labs title, objectives, and manuals are present', function () {",
               "  pm.expect(title && title[1].trim()).to.equal('SQE Labs');",
-              "});",
-              "",
-              "pm.test('Course Objectives section is present', function () {",
               "  pm.expect(body).to.include('Course Objectives');",
-              "});",
-              "",
-              "pm.test('Lab Manuals section is present', function () {",
               "  pm.expect(body).to.include('Lab Manuals');",
               "});",
               "",
-              "pm.test('Course teacher details are present', function () {",
+              "pm.test('TC-LEARN-005 - Teacher details and student status are present', function () {",
               "  pm.expect(body).to.include('Meet with faculty of this course');",
               "  pm.expect(body).to.include('Mukhtiar Zamin');",
-              "});",
-              "",
-              "pm.test('Student Status section is present', function () {",
               "  pm.expect(body).to.include('Student Status - SQE Labs');",
               "});"
             ]

@@ -14,4 +14,4 @@ From the repository root, the same collection can be run with Newman:
 npx.cmd --yes newman@latest run "SQE\SubExpert-QA-Platform\2-api-testing\postman\SubExpert-Learn-Module.postman_collection.json" --timeout-request 20000
 ```
 
-The collection has two `GET` requests: the course catalog and the SQE Labs course page. It does not store credentials or change account/course data. These are HTTP-level checks; they do not click the Learn menu or validate client-side interactions in a browser.
+The collection has five named test cases across two `GET` requests: the course catalog and the SQE Labs course page. It does not store credentials or change account/course data. These are HTTP-level checks; they do not click the Learn menu or validate client-side interactions in a browser.
