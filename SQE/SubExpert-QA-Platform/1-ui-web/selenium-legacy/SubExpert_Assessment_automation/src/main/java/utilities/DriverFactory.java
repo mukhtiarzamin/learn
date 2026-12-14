@@ -28,4 +28,8 @@ public class DriverFactory {
             driver = null;
         }
     }
+
+    public static WebDriver createChromeDriver() {
+        return null;
+    }
 }
