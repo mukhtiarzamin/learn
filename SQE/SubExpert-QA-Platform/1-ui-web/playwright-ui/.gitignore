@@ -1,0 +1,22 @@
+# Dependencies - never commit (npm install recreates them)
+node_modules/
+
+# Secrets - each person keeps their own
+.env
+
+# Playwright output (regenerated on every run)
+reports/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Saved login sessions (contain cookies = like passwords)
+playwright/.auth/
+
+# Logs, editor and Windows junk
+*.log
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
