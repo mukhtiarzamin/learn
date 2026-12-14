@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 const LOGIN_URL = 'https://demo.subexpert.com';
-const USERNAME = 'sambullet';
-const PASSWORD = 'qwertyuiop123';
+const USERNAME = 'saadbinzahid1';
+const PASSWORD = 'javacoding';
 
-test.describe('SubExpert Login Form', () => {       
+test.describe('SubExpert Login Form', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(LOGIN_URL);
   });
@@ -27,7 +27,7 @@ test.describe('SubExpert Login Form', () => {
     await expect(page.locator('#body')).not.toBeEmpty();
   });
 
-  test('fills credentials and attempts login', async ({ page }) => {
+  test('logs in with valid credentials and displays student dashboard', async ({ page }) => {
     await page.getByLabel('User Name').fill(USERNAME);
     await expect(page.getByLabel('User Name')).toHaveValue(USERNAME);
 
@@ -36,7 +36,11 @@ test.describe('SubExpert Login Form', () => {
 
     await page.getByRole('button', { name: 'Log in' }).click();
 
-    // If reCAPTCHA blocks submission on demo, check what happens in headed mode
-    await expect(page.locator('body')).toBeVisible();
+    // Verify authenticated state: title, user greeting, dashboard heading, and Log off option
+    await expect(page).toHaveTitle(/LXP Product/i);
+    await expect(page.getByText(`Hi, ${USERNAME}!`)).toBeVisible();
+    await expect(page.getByText(/Welcome!\s*saad bin zahid/i)).toBeVisible();
+    await expect(page.getByText(/STUDENT DASHBOARD/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Log off' })).toBeVisible();
   });
 });
