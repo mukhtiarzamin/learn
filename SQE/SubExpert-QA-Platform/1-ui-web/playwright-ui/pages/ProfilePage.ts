@@ -19,12 +19,13 @@ export class ProfilePage {
     await this.firstName.waitFor();
   }
 
-  /** Clicks Save Changes and waits for the server to answer. */
-  async save(): Promise<void> {
+  /** Clicks Save Changes, waits for the server to answer and returns its HTTP status. */
+  async save(): Promise<number> {
     const answered = this.page.waitForResponse((r) => r.url().includes('/Account/UpdateProfile'));
     await this.saveButton.click();
-    await answered;
+    const status = (await answered).status();
     await this.page.waitForLoadState('networkidle');
+    return status;
   }
 
   /** Values as stored on the server (fresh page load). */

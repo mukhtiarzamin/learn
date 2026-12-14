@@ -42,6 +42,26 @@ test.describe('Profile Settings', () => {
     expect((await profile.stored()).firstName.trim(), 'blank first name must not be stored').not.toBe('');
   });
 
+  test('HTML typed into the first name is shown as text, not rendered as markup', async ({ page }) => {
+    await profile.firstName.fill('<i id="qa-injected">QA</i>');
+    await profile.save();
+
+    // The first name is echoed on the dashboard ("Welcome! <first> <last>") and in the header.
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+    expect(await page.locator('#qa-injected').count(), 'injected markup must be escaped').toBe(0);
+  });
+
+  test('a very long first name is rejected or stored intact, never a server error', async () => {
+    const longName = 'A'.repeat(300);
+    await profile.firstName.fill(longName);
+    const status = await profile.save();
+
+    expect(status, 'server must not crash on long input').toBeLessThan(500);
+    const stored = (await profile.stored()).firstName;
+    expect([longName, original.firstName], 'stored value must be the full input or unchanged, not truncated').toContain(stored);
+  });
+
   test('every form label is tied to its field (clicking a label focuses the field)', async ({ page }) => {
     await profile.goto();
     const fields: Array<[string, string]> = [

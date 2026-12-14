@@ -42,11 +42,13 @@ All tests are in [tests/profile.spec.ts](tests/profile.spec.ts). They are writte
 |---|------|----------------|----------------|
 | 1 | Phone number and zip code reject invalid text | Saves `phone-xyz-??` and `zip-@@##`, then reloads the page and checks neither was stored. | **Fails.** The site stores any text. |
 | 2 | A whitespace-only first name is rejected | Saves a first name of spaces and checks a blank name was not stored. | Passes |
-| 3 | Every form label is tied to its field | Clicks the First Name, Last Name, Phone Number, City and User Name labels and checks each one focuses its field. | **Fails.** The labels point at field IDs that don't exist. |
+| 3 | HTML in the first name is shown as text | Saves `<i id="qa-injected">QA</i>` as the first name, opens the dashboard where the name is shown, and checks the markup was not rendered (no injection). | Passes |
+| 4 | A very long first name never crashes the server | Saves a 300-character first name and checks the server doesn't answer with a 5xx error and the stored value is the full input or unchanged, never silently truncated. | Passes |
+| 5 | Every form label is tied to its field | Clicks the First Name, Last Name, Phone Number, City and User Name labels and checks each one focuses its field. | **Fails.** The labels point at field IDs that don't exist. |
 
 ### Safety: tests that save to your account
 
-Tests 1 and 2 write to the logged-in account's real profile. Before each test, the current Phone Number, Zip Code and First Name are read, and afterwards they are put back, even when the test fails. If a run is killed halfway, check those three fields on the Profile Settings page.
+Tests 1 to 4 write to the logged-in account's real profile. Before each test, the current Phone Number, Zip Code and First Name are read, and afterwards they are put back, even when the test fails. If a run is killed halfway, check those three fields on the Profile Settings page.
 
 Use an account you don't mind testing with.
 
@@ -56,7 +58,7 @@ Use an account you don't mind testing with.
 playwright.config.ts   config: base URL, login setup project, workers
 tests/
   auth.setup.ts        one-time login, saves the session
-  profile.spec.ts      the 3 Profile Settings tests
+  profile.spec.ts      the 5 Profile Settings tests
 pages/
   ProfilePage.ts       page object: fields, save button, stored values
 .env.example           template for credentials
