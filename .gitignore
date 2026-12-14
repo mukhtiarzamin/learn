@@ -16,3 +16,15 @@
 /ASP.NET/SignalR/SignalRChat/.vs/SignalRChat
 /ASP.NET/SignalR/SignalRChat/SignalRChat/bin
 /ASP.NET/SignalR/SignalRChat/SignalRChat/obj
+
+
+
+
+
+# SubExpert Selenium + TestNG Automation
+.idea/
+*.iml
+target/
+test-output/
+*.log
+.env
