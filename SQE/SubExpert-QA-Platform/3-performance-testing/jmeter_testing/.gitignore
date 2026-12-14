@@ -1,0 +1,25 @@
+
+# JMeter generated results
+*.jtl
+*.csv
+results/
+reports/
+
+# JMeter temporary files
+*.log
+jmeter.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+
+# Sensitive information
+.env
+*.jks
+*.p12
