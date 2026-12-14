@@ -1,0 +1,15 @@
+{
+  "name": "playwright-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI tests for demo.subexpert.com",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
