@@ -1,4 +1,4 @@
-import path from 'path';
+﻿import path from 'path';
 import dotenv from 'dotenv';
 
 // Read playwright-ui/.env (if it exists). Missing file is fine: variables can also
@@ -18,3 +18,4 @@ export const hasCredentials = (): boolean =>
   ENV.password !== '' &&
   ENV.username !== 'your_username_here' &&
   ENV.password !== 'your_password_here';
+

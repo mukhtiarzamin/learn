@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+﻿import { Page, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { LOGIN_LOCATORS } from '../locators/LoginLocators';
 
@@ -24,6 +24,21 @@ export class LoginValidator {
   async verifyLoginRejected(): Promise<void> {
     await expect(this.loginPage.usernameInput).toBeVisible();
     await expect(this.loginPage.errorMessage).toBeVisible();
+    await this.verifyNoServerError();
+  }
+
+  /**
+   * Empty submit: the username field is marked `required`, so the BROWSER blocks the form
+   * with its own pop-up bubble (that bubble is not page HTML). We check the browser's
+   * own validation state instead of looking for an error element.
+   */
+  async verifyEmptySubmitBlocked(): Promise<void> {
+    await expect(this.loginPage.usernameInput).toBeVisible();
+    await expect(this.loginPage.usernameInput).toHaveAttribute('required', '');
+    const missing = await this.loginPage.usernameInput.evaluate(
+      (el) => (el as HTMLInputElement).validity.valueMissing,
+    );
+    expect(missing, 'browser should flag the empty username as missing').toBe(true);
     await this.verifyNoServerError();
   }
 

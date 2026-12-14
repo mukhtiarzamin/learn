@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from '@playwright/test';
+﻿import { Locator, Page, expect } from '@playwright/test';
 import { LOGIN_LOCATORS } from '../locators/LoginLocators';
 import { ROUTES } from '../../../common/constants/routes';
 import { LoginUserDto } from '../../../common/dto/LoginUserDto';
@@ -20,7 +20,11 @@ export class LoginPage {
       .locator(LOGIN_LOCATORS.submitCss)
       .or(page.locator(`xpath=${LOGIN_LOCATORS.submitXPath}`))
       .first();
-    this.errorMessage = page.locator(LOGIN_LOCATORS.errorMessage).first();
+    // Error = a known error element OR any visible text that says the login was refused.
+    this.errorMessage = page
+      .locator(LOGIN_LOCATORS.errorMessage)
+      .or(page.getByText(/invalid|incorrect|wrong (user|pass)|login failed|not (found|exist)|try again/i))
+      .first();
     this.captcha = page.locator(LOGIN_LOCATORS.captcha).first();
   }
 
@@ -51,6 +55,16 @@ export class LoginPage {
   /** True if a captcha widget is currently visible on the page. */
   async isCaptchaVisible(): Promise<boolean> {
     return this.captcha.isVisible();
+  }
+
+  /** Short description of whatever matched the captcha selector (for clear skip messages). */
+  async describeCaptcha(): Promise<string> {
+    try {
+      const html = await this.captcha.evaluate((el) => el.outerHTML.slice(0, 160));
+      return html.replace(/\s+/g, ' ');
+    } catch {
+      return '(could not read element)';
+    }
   }
 
   /**

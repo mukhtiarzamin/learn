@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+﻿import { test } from '@playwright/test';
 import { LoginPage } from '../../domains/authentication/pages/LoginPage';
 import { LoginValidator } from '../../domains/authentication/validators/LoginValidator';
 import { ENV, hasCredentials } from '../../core/config/env';
@@ -27,10 +27,12 @@ test.describe('Authentication > Login', () => {
     // Captcha barrier: we never try to "break" a captcha. Either a human solves it
     // (MANUAL_CAPTCHA=true + --headed) or the test is skipped with a clear reason.
     if (!ENV.manualCaptcha) {
+      const captchaSeen = await loginPage.isCaptchaVisible();
       test.skip(
-        await loginPage.isCaptchaVisible(),
-        'Captcha is shown on the login page. Ask the site owner to disable it for the test account, ' +
-          'or run headed with MANUAL_CAPTCHA=true (see README.md).',
+        captchaSeen,
+        'Captcha-like element found: ' +
+          (captchaSeen ? await loginPage.describeCaptcha() : '') +
+          ' | Ask the site owner to disable it for the test account, or run headed with MANUAL_CAPTCHA=true (see README.md).',
       );
     }
   });
@@ -71,9 +73,9 @@ test.describe('Authentication > Login', () => {
       await validator.verifyLoginFormUi();
     });
 
-    await test.step('Boundary (minimum): submitting an EMPTY form is rejected', async () => {
+    await test.step('Boundary (minimum): submitting an EMPTY form is blocked by the browser', async () => {
       await loginPage.submit();
-      await validator.verifyLoginRejected();
+      await validator.verifyEmptySubmitBlocked();
     });
 
     await test.step('Boundary (maximum): 500-character username/password is handled gracefully', async () => {
