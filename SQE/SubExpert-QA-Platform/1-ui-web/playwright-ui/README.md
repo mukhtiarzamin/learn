@@ -44,11 +44,14 @@ All tests are in [tests/profile.spec.ts](tests/profile.spec.ts). They are writte
 | 2 | A whitespace-only first name is rejected | Saves a first name of spaces and checks a blank name was not stored. | Passes |
 | 3 | HTML in the first name is shown as text | Saves `<i id="qa-injected">QA</i>` as the first name, opens the dashboard where the name is shown, and checks the markup was not rendered (no injection). | Passes |
 | 4 | A very long first name never crashes the server | Saves a 300-character first name and checks the server doesn't answer with a 5xx error and the stored value is the full input or unchanged, never silently truncated. | Passes |
-| 5 | Every form label is tied to its field | Clicks the First Name, Last Name, Phone Number, City and User Name labels and checks each one focuses its field. | **Fails.** The labels point at field IDs that don't exist. |
+| 5 | Country must be a real country | Saves `Atlantis-not-a-country` in Country and checks it wasn't stored. | Passes |
+| 6 | Clearing every required field reports an error for each | Clears all 7 required fields, saves, and checks at least 7 "field is required" errors show and nothing was stored. | Passes |
+| 7 | No duplicate element IDs | Scans the Profile page for IDs used by more than one element. | **Fails.** `ncIcon`, `topSubjectMenu`, `overlaybody`, `pMessage`, `profilebody` and `AccountDetails_Email` are each used 2-3 times. |
+| 8 | Every form label is tied to its field | Clicks the First Name, Last Name, Phone Number, City and User Name labels and checks each one focuses its field. | **Fails.** The labels point at field IDs that don't exist. |
 
 ### Safety: tests that save to your account
 
-Tests 1 to 4 write to the logged-in account's real profile. Before each test, the current Phone Number, Zip Code and First Name are read, and afterwards they are put back, even when the test fails. If a run is killed halfway, check those three fields on the Profile Settings page.
+Tests 1 to 6 write to the logged-in account's real profile. Before each test, the current First/Last Name, Phone, City, Province, Zip and Country are read, and afterwards they are put back, even when the test fails. If a run is killed halfway, check those fields on the Profile Settings page.
 
 Use an account you don't mind testing with.
 
@@ -58,7 +61,7 @@ Use an account you don't mind testing with.
 playwright.config.ts   config: base URL, login setup project, workers
 tests/
   auth.setup.ts        one-time login, saves the session
-  profile.spec.ts      the 5 Profile Settings tests
+  profile.spec.ts      the 8 Profile Settings tests
 pages/
   ProfilePage.ts       page object: fields, save button, stored values
 .env.example           template for credentials
@@ -66,7 +69,6 @@ pages/
 
 ## Other bugs seen while exploring (not covered by tests yet)
 
-- Duplicate element ID `profilebody` on the Profile page.
 - Required fields are only checked by the server, not in the browser.
 - Country is a free-text box although the form stores a country ID.
 - The "Profile Update Date" field is submitted under the same name as "Status".

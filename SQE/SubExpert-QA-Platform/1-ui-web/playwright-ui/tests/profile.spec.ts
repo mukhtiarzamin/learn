@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ProfilePage } from '../pages/ProfilePage';
+import { ProfilePage, ProfileValues } from '../pages/ProfilePage';
 
 // Tests that save to the real account remember the stored values first and put
 // them back afterwards, even when an assertion fails. Tests in this file run one
@@ -8,7 +8,7 @@ test.describe.configure({ mode: 'default' });
 
 test.describe('Profile Settings', () => {
   let profile: ProfilePage;
-  let original: { firstName: string; phone: string; zip: string };
+  let original: ProfileValues;
 
   test.beforeEach(async ({ page }) => {
     profile = new ProfilePage(page);
@@ -17,11 +17,8 @@ test.describe('Profile Settings', () => {
 
   test.afterEach(async () => {
     const now = await profile.stored();
-    if (now.firstName === original.firstName && now.phone === original.phone && now.zip === original.zip) return;
-    await profile.firstName.fill(original.firstName);
-    await profile.phone.fill(original.phone);
-    await profile.zip.fill(original.zip);
-    await profile.save();
+    if (JSON.stringify(now) === JSON.stringify(original)) return;
+    await profile.restore(original);
     expect(await profile.stored(), 'profile restored to its original values').toEqual(original);
   });
 
@@ -60,6 +57,32 @@ test.describe('Profile Settings', () => {
     expect(status, 'server must not crash on long input').toBeLessThan(500);
     const stored = (await profile.stored()).firstName;
     expect([longName, original.firstName], 'stored value must be the full input or unchanged, not truncated').toContain(stored);
+  });
+
+  test('country must be a real country, not free text', async () => {
+    await profile.country.fill('Atlantis-not-a-country');
+    await profile.save();
+
+    expect((await profile.stored()).country, 'invalid country must not be stored').not.toBe('Atlantis-not-a-country');
+  });
+
+  test('clearing every required field reports an error for each one', async ({ page }) => {
+    for (const field of Object.values(profile.fields)) await field.fill('');
+    await profile.save();
+
+    const errors = page.getByText(/field is required/i);
+    expect(await errors.count(), 'one "required" error per cleared field (7)').toBeGreaterThanOrEqual(7);
+    expect(await profile.stored(), 'nothing is stored').toEqual(original);
+  });
+
+  test('page has no duplicate element IDs', async ({ page }) => {
+    await profile.goto();
+    const duplicates = await page.evaluate(() => {
+      const seen = new Map<string, number>();
+      document.querySelectorAll('[id]').forEach((el) => seen.set(el.id, (seen.get(el.id) ?? 0) + 1));
+      return [...seen].filter(([id, n]) => id && n > 1).map(([id, n]) => `${id} x${n}`);
+    });
+    expect(duplicates, 'IDs used by more than one element').toEqual([]);
   });
 
   test('every form label is tied to its field (clicking a label focuses the field)', async ({ page }) => {
