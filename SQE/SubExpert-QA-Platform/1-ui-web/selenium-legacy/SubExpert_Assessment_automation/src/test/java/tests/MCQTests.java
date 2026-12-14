@@ -36,6 +36,7 @@ public class MCQTests extends Authentication {
         topicsPage.openMCQs();
     }
 
+
     // ==============================
     // TC04: VERIFY MCQs OPEN
     // ==============================
@@ -88,6 +89,136 @@ public class MCQTests extends Authentication {
 
         System.out.println(
                 "TC06 PASSED: MCQ answer highlighted"
+        );
+    }
+
+    // ==============================
+    // TC07: VERIFY TRUE/FALSE ANSWER
+    // ==============================
+
+    @Test
+    public void TC07_verifyTrueFalseAnswerCanBeReviewed() {
+
+        topicsPage.openTrueFalse();
+
+        Assert.assertTrue(
+                topicsPage.isTrueFalseContentDisplayed(),
+                "True/False questions were not displayed"
+        );
+
+        topicsPage.clickSpecificViewAnswer();
+
+        Assert.assertTrue(
+                topicsPage.isAnswerVisible(),
+                "True/False answer was not displayed"
+        );
+
+        System.out.println(
+                "TC07 PASSED: True/False answer became visible"
+        );
+    }
+
+    // ==============================
+    // TC08: VERIFY TRUE/FALSE ANSWER HIGHLIGHT
+    // ==============================
+
+    @Test
+    public void TC08_verifyTrueFalseAnswerHighlight() {
+
+        topicsPage.openTrueFalse();
+
+        Assert.assertTrue(
+                topicsPage.isTrueFalseContentDisplayed(),
+                "True/False questions were not displayed"
+        );
+
+        topicsPage.clickSpecificViewAnswer();
+
+        Assert.assertTrue(
+                topicsPage.isAnswerHighlighted(),
+                "True/False correct answer was not highlighted"
+        );
+
+        System.out.println(
+                "TC08 PASSED: True/False correct answer highlighted"
+        );
+    }
+
+    // ==============================
+    // TC09: VERIFY FILL-IN-THE-BLANKS ANSWER
+    // ==============================
+
+    @Test
+    public void TC09_verifyFillBlankAnswerCanBeReviewed() {
+
+        topicsPage.openFillBlanks();
+
+        Assert.assertTrue(
+                topicsPage.isFillBlankContentDisplayed(),
+                "Fill-in-the-Blanks questions were not displayed"
+        );
+
+        topicsPage.clickSpecificViewAnswer();
+
+        Assert.assertTrue(
+                topicsPage.isAnswerVisible(),
+                "Fill-in-the-Blanks answer was not displayed"
+        );
+
+        System.out.println(
+                "TC09 PASSED: Fill-in-the-Blanks answer became visible"
+        );
+    }
+
+    // ==============================
+    // TC10: VERIFY FILL-IN-THE-BLANKS ANSWER HIGHLIGHT
+    // ==============================
+
+    @Test
+    public void TC10_verifyFillBlankAnswerHighlight() {
+
+        topicsPage.openFillBlanks();
+
+        Assert.assertTrue(
+                topicsPage.isFillBlankContentDisplayed(),
+                "Fill-in-the-Blanks questions were not displayed"
+        );
+
+        topicsPage.clickSpecificViewAnswer();
+
+        Assert.assertTrue(
+                topicsPage.isAnswerHighlighted(),
+                "Fill-in-the-Blanks correct answer was not highlighted"
+        );
+
+        System.out.println(
+                "TC10 PASSED: Fill-in-the-Blanks correct answer highlighted"
+        );
+    }
+
+    // ==============================
+    // TC11: VERIFY SHORT QUESTION ANSWER
+    // ==============================
+
+    @Test
+    public void TC11_verifyShortQuestionAnswerCanBeReviewed() {
+
+        topicsPage.openShortQuestions();
+
+        Assert.assertTrue(
+                topicsPage.isShortQuestionsContentDisplayed(),
+                "Short questions were not displayed"
+        );
+
+        topicsPage.clickSpecificViewAnswer();
+
+        Assert.assertTrue(
+                topicsPage.isAnswerVisible(),
+                "Short question answer was not displayed"
+        );
+
+        System.out.println(
+                "TC11 PASSED: Short question answer became visible"
         );
     }
 }

@@ -10,7 +10,7 @@ public class LoginPage {
     private By usernameField =
             By.id("UserName");
 
-    private By passwordField =
+    public By passwordField =
             By.id("Password");
 
     private By loginButton =
@@ -47,4 +47,13 @@ public class LoginPage {
 
         clickLogin();
     }
+
+    public void enterCredentials(String username, String password) {
+    }
+
+    public By passwordField() {
+        By o = null;
+        return o;
+    }
+
 }
