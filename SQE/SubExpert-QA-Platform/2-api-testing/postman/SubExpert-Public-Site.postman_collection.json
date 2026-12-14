@@ -54,9 +54,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/"
-        }
+        "url": "{{baseUrl}}/"
       },
       "response": []
     },
@@ -79,9 +77,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/Help/ViewHelp"
-        }
+        "url": "{{baseUrl}}/Help/ViewHelp"
       },
       "response": []
     },
@@ -104,9 +100,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/Help/HelpDetails/Help/Get-Started"
-        }
+        "url": "{{baseUrl}}/Help/HelpDetails/Help/Get-Started"
       },
       "response": []
     },
@@ -129,9 +123,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/About/DetailOf/AboutUs"
-        }
+        "url": "{{baseUrl}}/About/DetailOf/AboutUs"
       },
       "response": []
     },
@@ -154,9 +146,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/About/DetailOf/PrivacyPolicy"
-        }
+        "url": "{{baseUrl}}/About/DetailOf/PrivacyPolicy"
       },
       "response": []
     },
@@ -179,9 +169,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/About/DetailOf/TermsOfUse"
-        }
+        "url": "{{baseUrl}}/About/DetailOf/TermsOfUse"
       },
       "response": []
     },
@@ -204,9 +192,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/Home/Contact"
-        }
+        "url": "{{baseUrl}}/Home/Contact"
       },
       "response": []
     }
