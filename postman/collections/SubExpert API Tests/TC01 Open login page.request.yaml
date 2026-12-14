@@ -1,0 +1,41 @@
+$kind: http-request
+url: https://demo.subexpert.com/Account/Login
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Login page loads\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Page has Login form\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.include('action=\"/Account/Login\"');\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Has UserName and Password fields\", function () {\r
+
+      \    const body = pm.response.text();\r
+
+      \    pm.expect(body).to.include('name=\"UserName\"');\r
+
+      \    pm.expect(body).to.include('name=\"Password\"');\r
+
+      });\r
+
+      \r
+
+      const m = pm.response.text().match(/name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"/);\r
+
+      if (m) pm.environment.set(\"csrf\", m[1]);"
+    language: text/javascript
+order: 1000
